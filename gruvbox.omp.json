@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "palette": {
+    "green": "#b8bb26",
+    "darkgreen": "#8ec07c",
+    "yellow": "#fabd2f",
+    "red": "#fb4934"
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "foreground": "p:green",
+          "style": "plain",
+          "template": "<#d65d0e>\u250f[</>{{ .UserName }}<#d65d0e>]</>",
+          "type": "session"
+        },
+        {
+          "foreground": "p:yellow",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "<#d65d0e>--[</>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}<#fe8019> \u25cf </>{{ end }}{{ if .Staging.Changed }}<#fb4934> \u25cf </>{{ end }}<#d65d0e>]</>",
+          "type": "git"
+        },
+        {
+          "foreground": "p:yellow",
+          "style": "plain",
+          "template": "<#d65d0e>--[</>{{.Profile}}{{if .Region}}@{{.Region}}{{end}}<#d65d0e>]</>",
+          "type": "aws"
+        },
+        {
+          "foreground": "p:yellow",
+          "style": "plain",
+          "template": "<#d65d0e>--[</>{{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}<#d65d0e>]</>",
+          "type": "kubectl"
+        },
+        {
+          "foreground": "p:red",
+          "style": "plain",
+          "template": "<#d65d0e>[</>\uf0e7<#d65d0e>]</>",
+          "type": "root"
+        },
+        {
+          "foreground": "p:red",
+          "style": "plain",
+          "template": "<#d65d0e>[x</>{{ reason .Code }}<#d65d0e>]</>",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "transparent",
+          "foreground": "p:green",
+          "options": {
+            "style": "austin",
+            "threshold": 0
+          },
+          "style": "plain",
+          "template": "{{.FormattedMs}}",
+          "type": "executiontime"
+        },
+        {
+          "background": "transparent",
+          "foreground": "p:darkgreen",
+          "options": {
+            "time_format": "15:04"
+          },
+          "style": "plain",
+          "template": "<p:darkgreen> · </>{{.CurrentDate | date .Format}}",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:green",
+          "options": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": "<#d65d0e>\u2516[</>{{ .Path }}<#d65d0e>]</>",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:darkgreen",
+          "style": "plain",
+          "template": " \u276F ",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "version": 4,
+  "console_title_template": "{{.Folder}}{{if .Root}} :: root{{end}} :: {{.Shell}}"
+}
